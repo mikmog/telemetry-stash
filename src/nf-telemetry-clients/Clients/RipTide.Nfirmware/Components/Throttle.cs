@@ -29,7 +29,7 @@ namespace RipTide.Nfirmware.Components
         {
             var settings = appSettings.Throttle;
 
-            _adcReadScale = settings.AdcReadScale;
+            _adcReadScale = settings.LedCount;
             _thrustScaleFactor = 100d / _adcReadScale;
 
             _apisQueenEsc = new ApisQueen(appSettings.ApisQueen);
