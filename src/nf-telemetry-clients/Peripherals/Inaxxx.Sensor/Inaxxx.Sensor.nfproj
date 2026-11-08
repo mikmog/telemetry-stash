@@ -18,6 +18,8 @@
   </PropertyGroup>
   <Import Project="$(NanoFrameworkProjectSystemPath)NFProjectSystem.props" Condition="Exists('$(NanoFrameworkProjectSystemPath)NFProjectSystem.props')" />
   <ItemGroup>
+    <Compile Include="Ina3221.cs" />
+    <Compile Include="Ina3221Sensor.cs" />
     <Compile Include="InaxxxSensorSettings.cs" />
     <Compile Include="Ina219Sensor.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />

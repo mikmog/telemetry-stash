@@ -26,7 +26,6 @@
     <Compile Include="Led\Led.cs" />
     <Compile Include="Led\LedSettings.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="Pwm.cs" />
   </ItemGroup>
   <ItemGroup>
     <Reference Include="Iot.Device.Button">
