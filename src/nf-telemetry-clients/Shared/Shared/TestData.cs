@@ -33,9 +33,9 @@ namespace TelemetryStash.Shared
 1-0:52.7.0(229.6*V)
 1-0:72.7.0(229.5*V)
 1-0:31.7.0(005.4*A)
-1-0:51.7.0(004.5*A)
-1-0:71.7.0(004.6*A)
-!178B";
+1-0:51.7.0(-001*A)
+1-0:71.7.0(-001.1*A)
+!36DF";
 
         public static Telemetry NumbersOnlyTelemetry => new()
         {

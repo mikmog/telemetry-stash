@@ -56,8 +56,8 @@ namespace TelemetryStash.Peripherals.Tests.AidonSensor
             { Obis.L3Voltage.Name,               "229.5" },
 
             { Obis.L1Current.Name,               "5.4" },
-            { Obis.L2Current.Name,               "4.5" },
-            { Obis.L3Current.Name,               "4.6" }
+            { Obis.L2Current.Name,               "-1" },
+            { Obis.L3Current.Name,               "-1.1" }
         };
     }
 }

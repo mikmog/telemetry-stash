@@ -31,14 +31,22 @@ namespace TelemetryStash.NfClient.Services
 
         public static string TrimZeroes(string number)
         {
-            var trimmedNumber = number.TrimStart('0').TrimEnd('0').TrimEnd('.');
+            var isNegative = number.StartsWith("-");
+
+            var trimmedNumber = number.TrimStart('-').TrimStart('0').TrimEnd('0').TrimEnd('.');
             if (trimmedNumber == "")
             {
-                trimmedNumber = "0";
+                return "0";
             }
-            else if (trimmedNumber[0] == '.')
+
+            if (trimmedNumber[0] == '.')
             {
                 trimmedNumber = "0" + trimmedNumber;
+            }
+
+            if (isNegative)
+            {
+                trimmedNumber = "-" + trimmedNumber;
             }
 
             return trimmedNumber;
