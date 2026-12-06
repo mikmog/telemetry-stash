@@ -115,7 +115,7 @@ namespace SmartPowerMeter.Client
         [Conditional("DEBUG")]
         private static void PrintStartupMessage()
         {
-            var printer = new Debugformation();
+            var printer = new DebugInformation();
             printer.PrintStartupMessage();
             printer.PrintSystemInfo();
         }

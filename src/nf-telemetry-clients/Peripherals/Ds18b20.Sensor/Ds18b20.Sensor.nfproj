@@ -25,6 +25,8 @@
     <Compile Include="Ds18b20Sensor.cs" />
     <Compile Include="Ds18b20SensorSettings.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Refactor\Ds18b20SensorReader.cs" />
+    <Compile Include="Refactor\Ds18b20SensorSettings.cs" />
   </ItemGroup>
   <ItemGroup>
     <Reference Include="Iot.Device.Ds18b20">

@@ -8,6 +8,9 @@ using TelemetryStash.Shared;
 
 namespace TelemetryStash.Ds18b20Sensor
 {
+    // 4.7k pull-up resistor on the data line
+    // 0.1μF ceramic decoupling capacitor between vcc and gnd near the sensor
+
     public class Ds18b20Sensor
     {
         private Timer _notificationTimer;
