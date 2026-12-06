@@ -24,6 +24,11 @@ namespace TelemetryStash.NfClient.Services
             return RoundTo(dx, 0.01);
         }
 
+        public static string ToOneDecimalString(double dx)
+        {
+            return RoundTo(dx, 0.1).ToString("f1");
+        }
+
         public static string ToTwoDecimalString(double dx)
         {
             return RoundTo(dx, 0.01).ToString("f2");
@@ -62,7 +67,7 @@ namespace TelemetryStash.NfClient.Services
         private static double RoundTo(double value, double snap)
         {
             if (snap <= 1f)
-                value = Math.Floor(value) + (Math.Round((value - Math.Floor(value)) * (1f / snap)) * snap);
+                value = Math.Floor(value) + Math.Round((value - Math.Floor(value)) * (1f / snap)) * snap;
             else
                 value = Math.Round(value / snap) * snap;
 

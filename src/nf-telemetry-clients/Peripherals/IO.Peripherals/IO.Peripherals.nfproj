@@ -22,11 +22,14 @@
   </PropertyGroup>
   <Import Project="$(NanoFrameworkProjectSystemPath)NFProjectSystem.props" Condition="Exists('$(NanoFrameworkProjectSystemPath)NFProjectSystem.props')" />
   <ItemGroup>
+    <Compile Include="ApisQueenEsc\ApisQueen.cs" />
+    <Compile Include="ApisQueenEsc\ApisQueenSettings.cs" />
     <Compile Include="Button.cs" />
+    <Compile Include="Buzzer\PiezoBuzzer.cs" />
+    <Compile Include="Buzzer\PiezoBuzzerSettings.cs" />
     <Compile Include="Led\Led.cs" />
     <Compile Include="Led\LedSettings.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="Pwm.cs" />
   </ItemGroup>
   <ItemGroup>
     <Reference Include="Iot.Device.Button">
@@ -53,6 +56,9 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\Shared\Shared\Shared.nfproj" />
   </ItemGroup>
   <Import Project="$(NanoFrameworkProjectSystemPath)NFProjectSystem.CSharp.targets" Condition="Exists('$(NanoFrameworkProjectSystemPath)NFProjectSystem.CSharp.targets')" />
   <ProjectExtensions>

@@ -6,7 +6,7 @@ using TelemetryStash.Shared;
 
 namespace TelemetryStash.Device.Services
 {
-    public class Debugformation
+    public class DebugInformation
     {
         [Conditional("DEBUG")]
         public void PrintStartupMessage()

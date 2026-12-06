@@ -1,7 +1,7 @@
-﻿using System;
-using System.Collections;
+﻿using System.Collections;
 using System.IO;
 using System.Security.Cryptography.X509Certificates;
+using TelemetryStash.Shared;
 
 namespace TelemetryStash.NfClient.Communication.Mqtt
 {
@@ -16,11 +16,10 @@ namespace TelemetryStash.NfClient.Communication.Mqtt
 
         public MqttSettings Configure(IDictionary dictionary)
         {
-            string Setting(string key) => dictionary[key] as string ?? throw new ArgumentException("Setting not found", key);
-            string ReadFile(string key) => File.ReadAllText(Setting(key));
+            string ReadFile(string key) => File.ReadAllText(dictionary.String(key));
 
-            ClientICertificateName = Setting(ClientCertificateNameKey);
-            BrokerHostName = Setting(BrokerHostNameKey);
+            ClientICertificateName = dictionary.String(ClientCertificateNameKey);
+            BrokerHostName = dictionary.String(BrokerHostNameKey);
 
             AzureCaCert = new X509Certificate(ReadFile(AzureCaCertKey));
 

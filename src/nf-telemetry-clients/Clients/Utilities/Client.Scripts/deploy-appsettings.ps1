@@ -2,6 +2,8 @@
 #	Script is used to deploy the configuration to the device. It reads the AppSettings.env.json file and
 #	replaces secrets and certificates with values from Key Vault.
 #
+#   Execute this script in the Client.Scripts directory.
+#
 #   Prerequisites:
 #   - A root CA certificate
 #   - OpenSSL https://kb.firedaemon.com/support/solutions/articles/4000121705#Download-OpenSSL
