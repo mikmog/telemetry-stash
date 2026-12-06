@@ -2,9 +2,11 @@ using System;
 using System.Collections;
 using System.Diagnostics;
 using System.Threading;
+using TelemetryStash.Device.Services;
 using TelemetryStash.Ds18b20Sensor;
 using TelemetryStash.Inaxxx.Sensor;
-using TelemetryStash.NfClient.Services;
+using TelemetryStash.NfClient.Communication;
+using TelemetryStash.NfClient.Communication.Mqtt;
 using TelemetryStash.PowerMonitor.NfClient;
 using TelemetryStash.Shared;
 
