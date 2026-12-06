@@ -40,7 +40,8 @@
   <ItemGroup>
     <ProjectReference Include="..\..\Peripherals\Ds18b20.Sensor\Ds18b20.Sensor.nfproj" />
     <ProjectReference Include="..\..\Peripherals\Inaxxx.Sensor\Inaxxx.Sensor.nfproj" />
-    <ProjectReference Include="..\..\Shared\Client.Services\Client.Services.nfproj" />
+    <ProjectReference Include="..\..\Shared\Client.Communication\Client.Communication.nfproj" />
+    <ProjectReference Include="..\..\Shared\Device.Services\Device.Services.nfproj" />
     <ProjectReference Include="..\..\Shared\Shared\Shared.nfproj" />
   </ItemGroup>
   <ItemGroup>

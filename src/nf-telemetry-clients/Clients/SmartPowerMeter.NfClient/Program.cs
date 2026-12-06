@@ -5,7 +5,9 @@ using System.Diagnostics;
 using System.Threading;
 using TelemetryStash.Aidon.Sensor;
 using TelemetryStash.Bmxx80.Sensor;
-using TelemetryStash.NfClient.Services;
+using TelemetryStash.Device.Services;
+using TelemetryStash.NfClient.Communication;
+using TelemetryStash.NfClient.Communication.Mqtt;
 using TelemetryStash.Shared;
 using TelemetryStash.SmartPowerMeter.NfClient;
 

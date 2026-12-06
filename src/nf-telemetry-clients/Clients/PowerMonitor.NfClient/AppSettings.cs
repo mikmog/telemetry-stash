@@ -1,7 +1,8 @@
 ﻿using System.Collections;
 using TelemetryStash.Ds18b20Sensor;
 using TelemetryStash.Inaxxx.Sensor;
-using TelemetryStash.NfClient.Services;
+using TelemetryStash.NfClient.Communication.Mqtt;
+using TelemetryStash.Shared;
 
 namespace TelemetryStash.PowerMonitor.NfClient
 {
