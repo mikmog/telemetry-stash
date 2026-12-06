@@ -128,11 +128,16 @@ namespace TelemetryStash.Shared
         private const char ArrayElementSeparator = '\a';
 
         /// <summary>
-        /// Deserialize basic JSON to Dictionary. Only arrays and primitive types supported.
+        /// Deserialize basic JSON to Dictionary.
+        /// <list type="bullet">
+        /// <item>Only arrays and primitive types supported</item>
+        /// <item>String values may not contain commas</item>
+        /// <item></item>
+        /// </list>
         /// </summary>
-        public static IDictionary DeserializeToDictionary(string json)
+        public static IDictionary DeserializeToDictionaryUnsafe(string json)
         {
-            json = SanitizeJson(json);
+            json = PrepareJsonSeparators(json);
             var settings = json.SplitAndTrim(',');
 
             var dictionary = new Hashtable(settings.Length);
@@ -144,6 +149,7 @@ namespace TelemetryStash.Shared
                 }
 
                 var kvp = setting.SplitAndTrim(KeyValueSeparator);
+                Console.WriteLine(kvp[0]);
                 var settingName = ParseJsonString(kvp[0]);
                 var settingValue = ParseJsonValue(kvp[1]);
                 dictionary.Add(settingName, settingValue);
@@ -152,13 +158,31 @@ namespace TelemetryStash.Shared
             return dictionary;
         }
 
-        private static string SanitizeJson(string json)
+        private static string PrepareJsonSeparators(string json)
         {
             var jsonChars = json
                 .Trim()
                 .Trim('{', '}')
                 .Trim()
                 .ToCharArray();
+
+            bool PreviousCharacterEquals_IgnoreWhitespace(int fromIndex, char character)
+            {
+                while (fromIndex >= 0)
+                {
+                    // Skip white space
+                    if (jsonChars[fromIndex] == ' ')
+                    {
+                        fromIndex--;
+                        continue;
+                    }
+
+                    return jsonChars[fromIndex] == character;
+                }
+
+                throw new Exception($"Character '{character}' not found");
+            }
+            ;
 
             // Replace key:value colon separators with KeyValueSeparator
             // Replace [value1, value2] comma separators within arrays with ArrayElementSeparator
@@ -178,7 +202,7 @@ namespace TelemetryStash.Shared
                 }
 
                 var commaSeparator = isArray && jsonChars[i] == ',';
-                var colonSeparator = jsonChars[i] == ':' && jsonChars[i - 1] == '\"';
+                var colonSeparator = jsonChars[i] == ':' && PreviousCharacterEquals_IgnoreWhitespace(i - 1, '\"');
 
                 if (commaSeparator)
                 {
@@ -221,8 +245,12 @@ namespace TelemetryStash.Shared
             }
             else if (jsonValue.StartsWith("["))
             {
-                jsonValue = jsonValue.Trim('[', ']');
+                jsonValue = jsonValue.Trim('[', ']').Trim();
                 var array = new ArrayList();
+                if (jsonValue == "")
+                {
+                    return array;
+                }
                 foreach (var element in jsonValue.SplitAndTrim('\a'))
                 {
                     var value = ParseJsonValue(element);

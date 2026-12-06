@@ -10,7 +10,12 @@ namespace TelemetryStash.IO.Peripherals
 
         public Button(int buttonPin, GpioController gpioController)
         {
-            _button = new GpioButton(buttonPin: buttonPin, gpioController, debounceTime: TimeSpan.FromMilliseconds(50))
+            _button = new GpioButton(
+                buttonPin: buttonPin,
+                gpio: gpioController,
+                shouldDispose: false,
+                pinMode: PinMode.InputPullUp,
+                debounceTime: TimeSpan.FromMilliseconds(50))
             {
                 IsDoublePressEnabled = false,
                 IsHoldingEnabled = false

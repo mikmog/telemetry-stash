@@ -1,6 +1,6 @@
 ﻿using System.Collections;
 
-namespace TelemetryStash.NfClient.Communication.Mqtt
+namespace TelemetryStash.Shared
 {
     public class ConcurrentQueue
     {

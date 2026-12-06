@@ -23,7 +23,6 @@
   <Import Project="$(NanoFrameworkProjectSystemPath)NFProjectSystem.props" Condition="Exists('$(NanoFrameworkProjectSystemPath)NFProjectSystem.props')" />
   <ItemGroup>
     <Compile Include="Mqtt\BufferedTelemetryService.cs" />
-    <Compile Include="Mqtt\ConcurrentQueue.cs" />
     <Compile Include="Mqtt\MqttService.cs" />
     <Compile Include="Mqtt\MqttSettings.cs" />
     <Compile Include="Mqtt\TelemetryService.cs" />

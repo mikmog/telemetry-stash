@@ -17,7 +17,7 @@ namespace TelemetryStash.Shared
             }
 
             var fileContent = File.ReadAllText(fileName);
-            var dictionary = JsonSerialize.DeserializeToDictionary(fileContent);
+            var dictionary = JsonSerialize.DeserializeToDictionaryUnsafe(fileContent);
             PrintConfiguration(dictionary);
 
             return dictionary;

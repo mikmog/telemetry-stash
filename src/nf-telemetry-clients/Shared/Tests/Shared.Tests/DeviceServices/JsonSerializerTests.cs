@@ -199,7 +199,25 @@ namespace TelemetryStash.Shared.Tests.DeviceServices
                     }";
 
             // Act
-            var dictionary = JsonSerialize.DeserializeToDictionary(json);
+            var dictionary = JsonSerialize.DeserializeToDictionaryUnsafe(json);
+
+            // Assert
+            Assert.IsNotNull(dictionary);
+            Assert.AreEqual(1, dictionary.Count);
+            Assert.AreEqual("value1", dictionary["property1"]);
+        }
+
+        [TestMethod]
+        public void JsonSerializer_DeserializeToDictionary_deserializes_value_with_whitespace_after_key()
+        {
+            // Arrange
+            var json = @"
+                    {
+                        ""property1"" : ""value1""
+                    }";
+
+            // Act
+            var dictionary = JsonSerialize.DeserializeToDictionaryUnsafe(json);
 
             // Assert
             Assert.IsNotNull(dictionary);
@@ -217,7 +235,7 @@ namespace TelemetryStash.Shared.Tests.DeviceServices
                     }";
 
             // Act
-            var dictionary = JsonSerialize.DeserializeToDictionary(json);
+            var dictionary = JsonSerialize.DeserializeToDictionaryUnsafe(json);
 
             // Assert
             Assert.AreEqual(@"I:\Test.pem", dictionary["property1"]);
@@ -234,7 +252,7 @@ namespace TelemetryStash.Shared.Tests.DeviceServices
                     }";
 
             // Act
-            var dictionary = JsonSerialize.DeserializeToDictionary(json);
+            var dictionary = JsonSerialize.DeserializeToDictionaryUnsafe(json);
 
             // Assert
             Assert.IsNotNull(dictionary);
@@ -258,7 +276,7 @@ namespace TelemetryStash.Shared.Tests.DeviceServices
                     }";
 
             // Act
-            var dictionary = JsonSerialize.DeserializeToDictionary(json);
+            var dictionary = JsonSerialize.DeserializeToDictionaryUnsafe(json);
 
             // Assert
             Assert.IsNotNull(dictionary);
@@ -281,7 +299,7 @@ namespace TelemetryStash.Shared.Tests.DeviceServices
                     }";
 
             // Act
-            var dictionary = JsonSerialize.DeserializeToDictionary(json);
+            var dictionary = JsonSerialize.DeserializeToDictionaryUnsafe(json);
 
             // Assert
             Assert.IsNotNull(dictionary);
@@ -301,7 +319,7 @@ namespace TelemetryStash.Shared.Tests.DeviceServices
                     }";
 
             // Act
-            var dictionary = JsonSerialize.DeserializeToDictionary(json);
+            var dictionary = JsonSerialize.DeserializeToDictionaryUnsafe(json);
 
             // Assert
             Assert.IsNotNull(dictionary);
@@ -323,7 +341,7 @@ namespace TelemetryStash.Shared.Tests.DeviceServices
                     }";
 
             // Act
-            var dictionary = JsonSerialize.DeserializeToDictionary(json);
+            var dictionary = JsonSerialize.DeserializeToDictionaryUnsafe(json);
 
             // Assert
             Assert.IsNotNull(dictionary);

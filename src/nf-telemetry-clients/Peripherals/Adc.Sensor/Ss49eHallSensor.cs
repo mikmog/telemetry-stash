@@ -20,7 +20,7 @@ namespace TelemetryStash.AdcSensor
 
         private int _adcRangeMinValue = 0;
         private int _adcRangeMaxValue = 4096;
-        private double _adcRangeFactor = 0;
+        private double _adcRangeFactor = 1d / 4096;
 
         private ChannelMode _channelMode;
         private AdcChannel[] _channels;
@@ -37,7 +37,10 @@ namespace TelemetryStash.AdcSensor
         public const int DirtyReadValue = -1;
         public const int FaultyReadValue = -2;
 
-        public bool IsInitialized { get; private set; }
+        /// <summary>
+        /// Sensor burn in completed and ready
+        /// </summary>
+        public bool SensorReady { get; private set; }
 
         public Ss49eHallSensor(AdcController adcController)
         {
@@ -67,6 +70,11 @@ namespace TelemetryStash.AdcSensor
         /// </summary>
         public void Initialize(int[] channels, int adcReadScale, bool reverseScale)
         {
+            if (_sensorReadRunner != null)
+            {
+                throw new Exception("Initialize should only be called once");
+            }
+
             _channelMode = channels.Length switch
             {
                 1 => ChannelMode.Single,
@@ -107,9 +115,10 @@ namespace TelemetryStash.AdcSensor
                     return FaultyReadValue;
                 }
 
-                return v0;
+                return scaledRange ? ScaleRead(v0) : v0;
             }
 
+            // TODO. Read might occure between _adcReadBuffer[0/1] write
             var v1 = _adcReadBuffer[0] + _adcChannel1ValueOffset;
             var v2 = _adcReadBuffer[1];
             if (v1 < adcAbsoluteMinValue || v1 > adcAbsoluteMaxValue || v2 < adcAbsoluteMinValue || v2 > adcAbsoluteMaxValue)
@@ -126,16 +135,16 @@ namespace TelemetryStash.AdcSensor
 
             var averageActual = (v1 + v2) / 2;
 
-            if (!scaledRange)
-            {
-                return averageActual;
-            }
+            return scaledRange ? ScaleRead(averageActual) : averageActual;
+        }
 
+        private int ScaleRead(int value)
+        {
             // Cap read to calibrated min/max range
-            averageActual = MathExtensions.Clamp(_adcRangeMinValue, averageActual, _adcRangeMaxValue);
+            value = MathExtensions.Clamp(_adcRangeMinValue, value, _adcRangeMaxValue);
 
             // Calculate scale factor. E.g. 1000 becomes 0.5 (1000 * 0.0005)
-            var scaleFactor = (averageActual - _adcRangeMinValue) * _adcRangeFactor;
+            var scaleFactor = (value - _adcRangeMinValue) * _adcRangeFactor;
 
             // If scale reversed, invert scale factor
             scaleFactor = _reverseScale ? 1 - scaleFactor : scaleFactor;
@@ -152,8 +161,6 @@ namespace TelemetryStash.AdcSensor
                 CalibrateDualChannelOffsetsInternal();
             }
 
-            IsInitialized = true;
-
             // Read the sensor(s)
             while (true)
             {
@@ -169,6 +176,7 @@ namespace TelemetryStash.AdcSensor
                     _adcReadBuffer[1] = _channels[1].ReadValue();
                 }
 
+                SensorReady = true;
                 Thread.Sleep(SensorReadInterval);
             }
         }

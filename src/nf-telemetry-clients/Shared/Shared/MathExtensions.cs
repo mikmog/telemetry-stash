@@ -86,6 +86,11 @@ namespace TelemetryStash.Shared
 
         private static int[] SortArray(int[] array, int leftIndex, int rightIndex)
         {
+            if (array.Length <= 1)
+            {
+                return array;
+            }
+
             var i = leftIndex;
             var j = rightIndex;
             var pivot = array[leftIndex];

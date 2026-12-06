@@ -19,6 +19,7 @@
   </PropertyGroup>
   <Import Project="$(NanoFrameworkProjectSystemPath)NFProjectSystem.props" Condition="Exists('$(NanoFrameworkProjectSystemPath)NFProjectSystem.props')" />
   <ItemGroup>
+    <Compile Include="ConcurrentQueue.cs" />
     <Compile Include="ConfigurationExtensions.cs" />
     <Compile Include="ConfigurationReader.cs" />
     <Compile Include="CrcCalculator.cs" />

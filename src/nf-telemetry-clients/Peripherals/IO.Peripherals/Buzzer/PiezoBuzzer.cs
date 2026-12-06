@@ -1,8 +1,8 @@
 ﻿using nanoFramework.Hardware.Esp32;
 using System;
-using System.Collections;
 using System.Device.Pwm;
 using System.Threading;
+using TelemetryStash.Shared;
 
 namespace TelemetryStash.IO.Peripherals.Buzzer
 {
@@ -14,7 +14,7 @@ namespace TelemetryStash.IO.Peripherals.Buzzer
         private Thread _buzzerRunner;
         private PwmChannel _pwmChannel = null;
 
-        private readonly ArrayList _tones = new();
+        private readonly ConcurrentQueue _tones = new();
 
         public void Initialize(PiezoBuzzerSettings settings)
         {
@@ -28,10 +28,10 @@ namespace TelemetryStash.IO.Peripherals.Buzzer
 
         public void BuzzAsync(int frequency, TimeSpan duration)
         {
-            _tones.Add(new Tone(frequency, duration));
+            _tones.Enqueue(new Tone(frequency, duration));
         }
 
-        public void Buzz(int frequency, TimeSpan duration)
+        private void Buzz(int frequency, TimeSpan duration)
         {
             _pwmChannel.Frequency = frequency;
             _pwmChannel.Start();
@@ -43,24 +43,17 @@ namespace TelemetryStash.IO.Peripherals.Buzzer
         {
             while (true)
             {
-                if (_tones.Count == 0)
+                while (_tones.Count > 0)
                 {
-                    Thread.Sleep(100);
-                    continue;
-                }
-
-                var tonesArray = new Tone[_tones.Count];
-                _tones.CopyTo(tonesArray);
-                _tones.Clear();
-
-                foreach (var tone in tonesArray)
-                {
+                    var tone = (Tone)_tones.Dequeue();
                     Buzz(tone.Frequency, tone.Duration);
                 }
+
+                Thread.Sleep(100);
             }
         }
 
-        private struct Tone
+        private class Tone
         {
             public Tone(int frequency, TimeSpan duration)
             {
